@@ -1,0 +1,18 @@
+{
+  "block.func_connected.acacia_trim": "Acacia Drawer Trim",
+  "block.func_connected.birch_trim": "Birch Drawer Trim",
+  "block.func_connected.cherry_trim": "Cherry Drawer Trim",
+  "block.func_connected.crimson_trim": "Crimson Drawer Trim",
+  "block.func_connected.dark_oak_trim": "Dark Oak Drawer Trim",
+  "block.func_connected.framed_trim": "Framed Drawer Trim",
+  "block.func_connected.jungle_trim": "Jungle Drawer Trim",
+  "block.func_connected.mangrove_trim": "Mangrove Drawer Trim",
+  "block.func_connected.oak_trim": "Oak Drawer Trim",
+  "block.func_connected.pale_oak_trim": "Pale Oak Drawer Trim",
+  "block.func_connected.spruce_trim": "Spruce Drawer Trim",
+  "block.func_connected.warped_trim": "Warped Drawer Trim",
+  "func_connected.linking_tool.needs_wireless": "The controller needs a Wireless Upgrade, touching drawers connect on their own",
+  "item.func_connected.framed_trim.desc": "How 2 Change Texture: \nInside a crafting window place the block you want to use the texture of in the first slot and a framed trim in the second slot",
+  "item.func_connected.wireless_upgrade": "Wireless Upgrade",
+  "item.func_connected.wireless_upgrade.desc": "Lets a Storage Controller link drawers that don't touch it"
+}

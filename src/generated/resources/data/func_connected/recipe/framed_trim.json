@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "N": "#c:nuggets/iron",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "SNS",
+    "NNN",
+    "SNS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "func_connected:framed_trim"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "#functionalstorage:drawer",
+    "E": "minecraft:ender_pearl",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "GEG",
+    "EDE",
+    "GEG"
+  ],
+  "result": {
+    "id": "func_connected:wireless_upgrade"
+  }
+}

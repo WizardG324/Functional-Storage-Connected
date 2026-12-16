@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "package": "com.wizardg.funcconnected.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ConnectedDrawersMixin",
+    "ControllableDrawerTileAccessor",
+    "ControllableDrawerTileMixin",
+    "FramedDrawerRecipeMixin",
+    "LinkingToolItemMixin",
+    "StorageControllerTileMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "client": [
+    "client.ControllerRenderStateAccessor",
+    "client.ControllerRendererMixin"
+  ]
+}

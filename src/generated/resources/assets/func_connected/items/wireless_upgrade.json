@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "func_connected:item/wireless_upgrade"
+  }
+}

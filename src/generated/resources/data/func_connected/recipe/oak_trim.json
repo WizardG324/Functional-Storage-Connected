@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "minecraft:oak_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "SPS",
+    "PPP",
+    "SPS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "func_connected:oak_trim"
+  }
+}
