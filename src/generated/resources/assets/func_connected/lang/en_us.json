@@ -8,7 +8,6 @@
   "block.func_connected.jungle_trim": "Jungle Drawer Trim",
   "block.func_connected.mangrove_trim": "Mangrove Drawer Trim",
   "block.func_connected.oak_trim": "Oak Drawer Trim",
-  "block.func_connected.pale_oak_trim": "Pale Oak Drawer Trim",
   "block.func_connected.spruce_trim": "Spruce Drawer Trim",
   "block.func_connected.warped_trim": "Warped Drawer Trim",
   "func_connected.linking_tool.needs_wireless": "The controller needs a Wireless Upgrade, touching drawers connect on their own",

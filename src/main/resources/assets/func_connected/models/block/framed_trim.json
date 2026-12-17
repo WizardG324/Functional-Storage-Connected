@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "functionalstorage:framedblock",
+  "textures": {
+    "particle": "functionalstorage:block/framed_side"
+  },
+  "children": {
+    "side": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "functionalstorage:block/framed_side"
+      }
+    }
+  },
+  "item_render_order": [
+    "side"
+  ]
+}

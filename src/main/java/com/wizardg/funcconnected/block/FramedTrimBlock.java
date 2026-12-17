@@ -22,8 +22,8 @@ public class FramedTrimBlock extends TrimBlock implements EntityBlock, FramedBlo
 
     // Picking the block keeps its look, like framed drawers
     @Override
-    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
-        ItemStack stack = super.getCloneItemStack(level, pos, state, includeData);
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+        ItemStack stack = super.getCloneItemStack(level, pos, state);
         if (level.getBlockEntity(pos) instanceof FramedTrimBlockEntity trim) stack.applyComponents(trim.collectComponents());
 
         return stack;

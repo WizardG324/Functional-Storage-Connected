@@ -31,7 +31,7 @@ public class FunctionalStorageConnected {
 
     // Everything sits in Functional Storage's own tab, next to its drawers and upgrades
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (!event.getTabKey().identifier().equals(FunctionalStorage.TAB.getIdentifier())) return;
+        if (!event.getTabKey().location().equals(FunctionalStorage.TAB.getResourceLocation())) return;
 
         event.accept(ModItems.WIRELESS_UPGRADE.get());
         ModBlocks.TRIMS.values().forEach(event::accept);

@@ -3,6 +3,7 @@ package com.wizardg.funcconnected.mixin;
 import com.buuz135.functionalstorage.block.FramedDrawerBlock;
 import com.buuz135.functionalstorage.recipe.FramedDrawerRecipe;
 import com.wizardg.funcconnected.block.ModBlocks;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.level.Level;
@@ -20,8 +21,8 @@ public abstract class FramedDrawerRecipeMixin {
         if (funcConnected$isTrimInput(input)) cir.setReturnValue(true);
     }
 
-    @Inject(method = "assemble(Lnet/minecraft/world/item/crafting/CraftingInput;)Lnet/minecraft/world/item/ItemStack;", at = @At("HEAD"), cancellable = true)
-    private void funcConnected$assembleTrim(CraftingInput input, CallbackInfoReturnable<ItemStack> cir) {
+    @Inject(method = "assemble(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/world/item/ItemStack;", at = @At("HEAD"), cancellable = true)
+    private void funcConnected$assembleTrim(CraftingInput input, HolderLookup.Provider registries, CallbackInfoReturnable<ItemStack> cir) {
         if (!funcConnected$isTrimInput(input)) return;
 
         ItemStack block = input.getItem(0);

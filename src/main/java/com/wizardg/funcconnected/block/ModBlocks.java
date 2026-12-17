@@ -7,6 +7,7 @@ import java.util.Map;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -30,14 +31,14 @@ public final class ModBlocks {
 
             Block planks = type.getPlanks();
             TRIMS.put(type, BLOCKS.registerBlock(type.getName() + "_trim", TrimBlock::new,
-                    p -> p.mapColor(planks.defaultMapColor()).strength(2.0f).sound(planks.defaultBlockState().getSoundType())));
+                    BlockBehaviour.Properties.of().mapColor(planks.defaultMapColor()).strength(2.0f).sound(planks.defaultBlockState().getSoundType())));
         }
     }
 
     // Not occluding, since a framed look can be see-through like glass
     public static final DeferredBlock<FramedTrimBlock> FRAMED_TRIM = BLOCKS.registerBlock("framed_trim", FramedTrimBlock::new,
-            p -> p.mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).noOcclusion());
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FramedTrimBlockEntity>> FRAMED_TRIM_BE =
-            BLOCK_ENTITIES.register("framed_trim", () -> new BlockEntityType<>(FramedTrimBlockEntity::new, FRAMED_TRIM.get()));
+            BLOCK_ENTITIES.register("framed_trim", () -> BlockEntityType.Builder.of(FramedTrimBlockEntity::new, FRAMED_TRIM.get()).build(null));
 }

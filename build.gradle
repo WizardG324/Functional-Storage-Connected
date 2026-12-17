@@ -37,7 +37,7 @@ base {
     archivesName = "${mod_id}-${minecraft_version}"
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
     version = project.neo_version
@@ -61,8 +61,8 @@ neoForge {
         }
 
         data {
-            clientData()
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing-mod', 'functionalstorage'
         }
 
         configureEach {
@@ -84,10 +84,11 @@ configurations {
 }
 
 dependencies {
-    implementation "curse.maven:functional-storage-556861:9180205" // Functional Storage 1.6.4
-    implementation "curse.maven:titanium-287342:9341907"           // Titanium 4.0.16 (needed by Functional Storage)
-    implementation "curse.maven:jei-238222:9384706"                // JEI 29.53.0.115
-    implementation "curse.maven:jade-324717:9156414"               // Jade 26.1.12
+    implementation "curse.maven:functional-storage-556861:8459097" // Functional Storage 1.5.8
+    implementation "curse.maven:titanium-287342:9917135"           // Titanium 4.0.57 (needed by Functional Storage)
+    implementation "curse.maven:jei-238222:9882346"                // JEI 19.76.1.484
+    localRuntime "curse.maven:mezz-config-1689768:10160440"        // Mezz Config 0.7.3 (needed by JEI to run)
+    implementation "curse.maven:jade-324717:10124526"              // Jade 15.11.0
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

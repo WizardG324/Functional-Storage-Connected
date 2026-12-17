@@ -1,7 +1,7 @@
 {
   "required": true,
   "package": "com.wizardg.funcconnected.mixin",
-  "compatibilityLevel": "JAVA_25",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ConnectedDrawersMixin",
     "ControllableDrawerTileAccessor",
@@ -17,7 +17,6 @@
     "requireAnnotations": true
   },
   "client": [
-    "client.ControllerRenderStateAccessor",
     "client.ControllerRendererMixin"
   ]
 }

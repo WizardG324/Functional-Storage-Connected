@@ -10,7 +10,6 @@
     "func_connected:warped_trim",
     "func_connected:mangrove_trim",
     "func_connected:cherry_trim",
-    "func_connected:pale_oak_trim",
     "func_connected:framed_trim"
   ]
 }

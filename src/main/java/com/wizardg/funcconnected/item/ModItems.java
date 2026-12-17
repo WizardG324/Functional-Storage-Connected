@@ -13,10 +13,10 @@ public final class ModItems {
     private ModItems() {}
 
     public static final DeferredItem<WirelessUpgradeItem> WIRELESS_UPGRADE = ITEMS.registerItem("wireless_upgrade", WirelessUpgradeItem::new,
-            p -> p.stacksTo(16));
+            new Item.Properties().stacksTo(16));
 
     static {
         ModBlocks.TRIMS.values().forEach(ITEMS::registerSimpleBlockItem);
-        ITEMS.registerItem("framed_trim", p -> new FramedTrimItem(ModBlocks.FRAMED_TRIM.get(), p), Item.Properties::useBlockDescriptionPrefix);
+        ITEMS.register("framed_trim", () -> new FramedTrimItem(ModBlocks.FRAMED_TRIM.get(), new Item.Properties()));
     }
 }

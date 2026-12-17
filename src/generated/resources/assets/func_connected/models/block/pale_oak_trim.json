@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "functionalstorage:block/pale_oak_side"
-  }
-}

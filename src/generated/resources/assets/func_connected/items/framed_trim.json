@@ -1,9 +1,0 @@
-{
-  "model": {
-    "type": "minecraft:special",
-    "base": "func_connected:block/framed_trim",
-    "model": {
-      "type": "functionalstorage:framed"
-    }
-  }
-}

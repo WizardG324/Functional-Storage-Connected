@@ -11,7 +11,6 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 import static com.wizardg.funcconnected.block.ModBlocks.*;
@@ -28,7 +27,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         // Keeps the framed look on the dropped item
         add(FRAMED_TRIM.get(), LootTable.lootTable().withPool(applyExplosionCondition(FRAMED_TRIM.get(), LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1.0f)).add(LootItem.lootTableItem(FRAMED_TRIM.get())
-                        .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(FSAttachments.STYLE.get()))))));
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(FSAttachments.STYLE.get()))))));
     }
 
     @Override

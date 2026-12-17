@@ -1,34 +1,31 @@
 package com.wizardg.funcconnected.block.entity;
 
+import com.buuz135.functionalstorage.client.model.FramedDrawerModelData;
 import com.buuz135.functionalstorage.item.FSAttachments;
-import com.buuz135.functionalstorage.util.CustomFramedDrawerModelData;
 import com.wizardg.funcconnected.block.ModBlocks;
 import java.util.HashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.model.data.ModelData;
-import org.jspecify.annotations.Nullable;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import org.jetbrains.annotations.Nullable;
 
 // Holds the framed look, stored the same way framed drawers store theirs
 public class FramedTrimBlockEntity extends BlockEntity {
     private CompoundTag style = new CompoundTag();
-    private @Nullable CustomFramedDrawerModelData design;
+    private @Nullable FramedDrawerModelData design;
 
     public FramedTrimBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlocks.FRAMED_TRIM_BE.get(), pos, state);
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentGetter components) {
+    protected void applyImplicitComponents(DataComponentInput components) {
         super.applyImplicitComponents(components);
         CompoundTag tag = components.get(FSAttachments.STYLE.get());
         style = tag == null ? new CompoundTag() : tag.copy();
@@ -42,15 +39,20 @@ public class FramedTrimBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
-        output.store("Style", CompoundTag.CODEC, style);
+    public void removeComponentsFromTag(CompoundTag tag) {
+        tag.remove("Style");
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
-        style = input.read("Style", CompoundTag.CODEC).orElseGet(CompoundTag::new);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("Style", style);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        style = tag.getCompound("Style");
         design = null;
 
         // A synced look needs the chunk to redraw with it
@@ -63,11 +65,11 @@ public class FramedTrimBlockEntity extends BlockEntity {
     @Override
     public ModelData getModelData() {
         if (design == null && level != null) {
-            design = new CustomFramedDrawerModelData(new HashMap<>());
+            design = new FramedDrawerModelData(new HashMap<>());
             design.deserializeNBT(level.registryAccess(), style);
         }
 
-        return ModelData.of(CustomFramedDrawerModelData.MODEL_PROPERTY, design);
+        return ModelData.builder().with(FramedDrawerModelData.FRAMED_PROPERTY, design).build();
     }
 
     @Override

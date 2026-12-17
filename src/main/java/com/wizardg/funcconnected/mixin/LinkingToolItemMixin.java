@@ -30,7 +30,7 @@ public abstract class LinkingToolItemMixin {
 
         if (level.getBlockEntity(controllerPos) instanceof StorageControllerTile<?> controller && !TouchingDrawers.hasWireless(controller)) {
             if (!level.isClientSide() && context.getPlayer() != null) {
-                context.getPlayer().sendOverlayMessage(Component.translatable("func_connected.linking_tool.needs_wireless").withStyle(ChatFormatting.RED));
+                context.getPlayer().displayClientMessage(Component.translatable("func_connected.linking_tool.needs_wireless").withStyle(ChatFormatting.RED), true);
             }
 
             cir.setReturnValue(InteractionResult.FAIL);

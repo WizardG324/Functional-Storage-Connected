@@ -1,3 +1,7 @@
+modLoader="javafml"
+
+loaderVersion="[1,)"
+
 
 license="${mod_license}"
 
@@ -42,18 +46,4 @@ config="${mod_id}.mixins.json"
     type="required"
     versionRange="[1.6.4,)"
     ordering="AFTER"
-    side="BOTH"
-
-[[dependencies.${mod_id}]]
-    modId="jei"
-    type="optional"
-    versionRange="*"
-    ordering="NONE"
-    side="BOTH"
-
-[[dependencies.${mod_id}]]
-    modId="jade"
-    type="optional"
-    versionRange="*"
-    ordering="NONE"
     side="BOTH"
