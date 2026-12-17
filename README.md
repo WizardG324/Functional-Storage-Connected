@@ -7,4 +7,4 @@ An addon for [Functional Storage](https://www.curseforge.com/minecraft/mc-mods/f
 - The Framed Drawer Trim can be restyled with any block, by crafting it with that block
 - Linking drawers from a distance with the Linking Tool now needs a Wireless Upgrade in the controller
 
-Requires Functional Storage on NeoForge 26.1.2.
+Requires Functional Storage on NeoForge 26.1.2 or 1.21.1.
